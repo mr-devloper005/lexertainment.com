@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, CheckCircle2, Heart, Leaf, Search, ShieldCheck, Sparkles, Star } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, Heart, Leaf, Search, ShieldCheck, Sparkles } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { SitePost } from '@/lib/site-connector'
 import type { HomeTimeSection } from '@/lib/task-data'
@@ -21,13 +21,6 @@ function safeTitle(post?: SitePost | null) {
   return post?.title || 'Fresh visual story'
 }
 
-function Stars({ count = 5 }: { count?: number }) {
-  return (
-    <span className="inline-flex text-[#f7bd42]">
-      {Array.from({ length: 5 }).map((_, index) => <Star key={index} className={`h-4 w-4 ${index < count ? 'fill-current' : 'text-[#d7d2c8]'}`} />)}
-    </span>
-  )
-}
 
 function ProductCard({ post, href, index }: { post: SitePost; href: string; index: number }) {
   return (
@@ -38,7 +31,6 @@ function ProductCard({ post, href, index }: { post: SitePost; href: string; inde
         </div>
       </article>
       <h3 className="mx-auto mt-5 line-clamp-2 max-w-xs text-lg font-black leading-tight text-[#214c38]">{safeTitle(post)}</h3>
-      <div className="mt-3"><Stars count={(index % 5) + 1} /></div>
     </Link>
   )
 }
@@ -61,7 +53,6 @@ function TestimonialCard({ post, href, index }: { post: SitePost; href: string; 
     <Link href={href} className="grid min-w-[360px] overflow-hidden rounded-[0.85rem] bg-[#214c38] text-white shadow-[0_24px_60px_rgba(33,76,56,0.18)] sm:grid-cols-[42%_1fr]">
       <img src={getEditablePostImage(post)} alt={safeTitle(post)} className="h-full min-h-[250px] w-full object-cover" />
       <div className="p-7">
-        <Stars count={4 + (index % 2)} />
         <h3 className="mt-3 text-lg font-black text-[#f6595b]">{index % 2 ? 'Marvelous!' : 'Good find!'}</h3>
         <p className="mt-4 line-clamp-4 text-sm font-semibold leading-7 text-white/84">"{getEditableExcerpt(post, 150) || 'A polished visual that feels calm, useful, and easy to browse.'}"</p>
         <div className="mt-5 border-t border-white/12 pt-4">
